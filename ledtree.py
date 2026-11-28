@@ -102,18 +102,30 @@ class LEDTree:
 
     def image(self, image_path:str, sampling:float=0.01, axis:Axis="x", position:float=0.0, thickness:float=0.05):
         img = Image.open(image_path).convert("RGB")
-        img_size = img.size
+        width, height = img.size
 
-        sampling_size = (round(img_size[0]*sampling), round(img_size[1]*sampling))
+        if axis == Axis.X:
+            u_axis, v_axis = "y", "z"
+            u_z_offset, v_z_offset = 0.0, 0.5
+        elif axis == Axis.Y:
+            u_axis, v_axis = "x", "z"
+            u_z_offset, v_z_offset = 0.0, 0.5
+        elif axis == Axis.Z:
+            u_axis, v_axis = "x", "y"
+            u_z_offset, v_z_offset = 0.0, 0.0
+
+        sampling_size = (round(width*sampling), round(height*sampling))
 
         for pixel in self.coordinates:
             distance_from_target = abs(pixel[axis] - position)
             if distance_from_target <= thickness:
                 pixel_colors = []
-                for x_offset in range(round(-sampling_size[0]/2), round(sampling_size[0]/2)):
-                    for y_offset in range(round(-sampling_size[1]/2), round(sampling_size[1]/2)):
-                        pixel_color = img.getpixel((round(pixel["x"]*img_size[0]+x_offset), round(pixel["y"]*img_size[1]+y_offset)))
-                        pixel_colors.append(pixel_color)
+                for u_offset in range(round(-sampling_size[0]/2), round(sampling_size[0]/2)):
+                    for v_offset in range(round(-sampling_size[1]/2), round(sampling_size[1]/2)):
+                        u_position, v_position = round(pixel[u_axis]*width+u_offset+u_z_offset), round(pixel[v_axis]*height+v_offset+v_z_offset)
+                        if u_position >= 0 and v_position >= 0:
+                            pixel_color = img.getpixel((u_position, v_position))
+                            pixel_colors.append(pixel_color)
                 color_sum = tuple(sum(x) for x in zip(*pixel_colors))
                 average_color = tuple(round(x/len(pixel_colors)) for x in color_sum)
                 self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
