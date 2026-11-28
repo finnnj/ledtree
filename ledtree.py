@@ -100,17 +100,19 @@ class LEDTree:
             self.pixel_index(red, green, blue, i)
 
 
-    def image(self, image_path:str, sampling:int=10, axis:Axis="x", position:float=0.0, thickness:float=0.05):
+    def image(self, image_path:str, sampling:float=0.01, axis:Axis="x", position:float=0.0, thickness:float=0.05):
         img = Image.open(image_path)
         img_size = img.size
+
+        sampling_size = (round(img_size[0]*sampling), round(img_size[1]*sampling))
 
         for pixel in self.coordinates:
             distance_from_target = abs(pixel[axis] - position)
             if distance_from_target <= thickness:
                 pixel_colors = []
-                for x_offset in range(round(-sampling/2), round(sampling/2)):
-                    for y_offset in range(round(-sampling/2), round(sampling/2)):
-                        pixel_color = img.getpixel(round(pixel["x"]*img_size[0]+x_offset)), round(pixel["y"]*img_size[1]+y_offset)
+                for x_offset in range(round(-sampling_size[0]/2), round(sampling_size[0]/2)):
+                    for y_offset in range(round(-sampling_size[1]/2), round(sampling_size[1]/2)):
+                        pixel_color = img.getpixel((round(pixel["x"]*img_size[0]+x_offset)), round(pixel["y"]*img_size[1]+y_offset))
                         pixel_colors.append(pixel_color)
                 average_color = sum(pixel_colors) / len(pixel_colors)
                 self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
