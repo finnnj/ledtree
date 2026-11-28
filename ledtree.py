@@ -100,19 +100,19 @@ class LEDTree:
             self.pixel_index(red, green, blue, i)
 
 
-    def image(self, image_path:str, sampling:float=0.01, axis:Axis="x", position:float=0.0, thickness:float=0.1):
+    def image(self, image_path:str, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=0.1):
         img = Image.open(image_path).convert("RGB")
         width, height = img.size
 
         if axis == Axis.X:
             u_axis, v_axis = "y", "z"
-            u_z_offset, v_z_offset = 0.0, 0.5
+            u_z_offset, v_z_offset = 0.5, 0.0
         elif axis == Axis.Y:
             u_axis, v_axis = "x", "z"
-            u_z_offset, v_z_offset = 0.0, 0.5
+            u_z_offset, v_z_offset = 0.5, 0.0
         elif axis == Axis.Z:
             u_axis, v_axis = "x", "y"
-            u_z_offset, v_z_offset = 0.0, 0.0
+            u_z_offset, v_z_offset = 0.5, 0.5
 
         sampling_size = (round(width*sampling), round(height*sampling))
 
