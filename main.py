@@ -11,4 +11,4 @@ while True:
     sin = math.sin(time.time()) / 2 + 0.5
     ledtree.ball(255*sin, 255*(1-sin), 255, 0.0, 0.0, sin, 0.2, True)
     ledtree.show()
-    time.sleep(0.005)
+    #time.sleep(0.005)
