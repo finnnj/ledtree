@@ -52,6 +52,13 @@ class LEDTree:
         self.pixel_index(red, green, blue, closest_pixel)
 
 
+    def ball(self, red:int, green:int, blue:int, x:float, y:float, z:float, r:float):
+        for pixel in self.coordinates:
+            distance_from_target = math.sqrt(abs(pixel["x"] - x)**2 + abs(pixel["y"] - y)**2 + abs(pixel["z"] - z)**2)
+            if distance_from_target <= r:
+                self.pixel_index(red, green, blue, pixel["index"])
+
+
     def fill_noise(self, red:int, green:int, blue:int, density:float=0.5, starting_index:int=0, ending_index:int=199):
         """Fill a range of pixels at random with one color, with density specifying the frequency of recolored pixels from 0.0 to 1.0."""
         for i in range(starting_index, ending_index+1):
