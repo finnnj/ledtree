@@ -76,7 +76,7 @@ class LEDTree:
                 self.pixel_index(round(red*brightness_multiplier), round(green*brightness_multiplier), round(blue*brightness_multiplier), pixel["index"])
 
 
-    def plane(self, red:int, green:int, blue:int, axis:Axis, position:float, thickness:float=0.2, fade:bool=True):
+    def plane(self, red:int, green:int, blue:int, axis:Axis, position:float, thickness:float=0.05, fade:bool=True):
         """Draw a plane on the tree on a set axis and position along the normal of the axis."""
         for pixel in self.coordinates:
             distance_from_target = abs(pixel[axis] - position)
