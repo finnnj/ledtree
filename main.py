@@ -1,9 +1,12 @@
 import time
+import math
 import ledtree as lt
 
 
 ledtree = lt.LEDTree()
 
 
-ledtree.ball(0, 0, 127, 0.0, 0.0, 0.5, 0.1)
-ledtree.show()
+while True:
+    y_position = math.sin(time.time)
+    ledtree.ball(0, 0, 127, 0.0, y_position, 0.5, 0.1)
+    ledtree.show()
