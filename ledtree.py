@@ -63,11 +63,11 @@ class LEDTree:
         """Fill a range of pixels at random with one color, with density specifying the frequency of recolored pixels from 0.0 to 1.0."""
         for i in range(starting_index, ending_index+1):
             if random.random() <= density: 
-                self.pixel(red, green, blue, i)
+                self.pixel_index(red, green, blue, i)
 
     
     def fill(self, red:int, green:int, blue:int, starting_index:int=0, ending_index:int=199):
         """Fill a range of pixels with one color."""
         for i in range(starting_index, ending_index+1):
-            self.pixel(red, green, blue, i)
+            self.pixel_index(red, green, blue, i)
     
