@@ -122,11 +122,13 @@ class LEDTree:
                 pixel_colors = []
                 for u_offset in range(round(-sampling_size[0]/2), round(sampling_size[0]/2)):
                     for v_offset in range(round(-sampling_size[1]/2), round(sampling_size[1]/2)):
-                        u_position, v_position = round(pixel[u_axis]*width+u_offset+u_z_offset), round(pixel[v_axis]*height+v_offset+v_z_offset)
+                        u_position, v_position = round((1.0 - (pixel[u_axis] + u_z_offset)) * width + u_offset), round((pixel[v_axis] + v_z_offset) * height + v_offset)
                         if u_position >= 0 and v_position >= 0:
                             pixel_color = img.getpixel((u_position, v_position))
                             pixel_colors.append(pixel_color)
-                color_sum = tuple(sum(x) for x in zip(*pixel_colors))
-                average_color = tuple(round(x/len(pixel_colors)) for x in color_sum)
-                print(average_color)
-                self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
+
+                if pixel_colors:
+                    color_sum = tuple(sum(x) for x in zip(*pixel_colors))
+                    average_color = tuple(round(x/len(pixel_colors)) for x in color_sum)
+                    print(average_color)
+                    self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
