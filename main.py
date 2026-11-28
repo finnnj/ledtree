@@ -10,7 +10,7 @@ ledtree = lt.LEDTree()
 while True:
     ledtree.clear()
     sin = math.sin(time.time()) / 2 + 0.5
-    red, green, blue = colorsys.hsv_to_rgb(sin, 1.0, 0.25) * 255
+    red, green, blue = colorsys.hsv_to_rgb(sin, 1.0, 0.25) * (255, 255, 255)
     print(red)
     ledtree.ball(red, green, blue, 0.0, 0.0, sin, 0.2, True)
     ledtree.show()
