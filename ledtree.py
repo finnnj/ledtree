@@ -10,7 +10,15 @@ class LEDTree:
         self.pixels = neopixel.NeoPixel(board.D18, num_pixels, brightness=0.6, auto_write=False, pixel_order=neopixel.GRB)
 
 
+    def fill_range(self, red, green, blue, starting_index, ending_index):
+        for i in range(starting_index, ending_index+1):
+            if i > 99:
+                self.pixels[i] = (green, red, blue)
+            else:
+                self.pixels[i] = (red, green, blue)
+        self.pixels.show()
+
+    
     def fill(self, red, green, blue):
-        self.pixels.fill((green, red, blue), 0, 99)
-        self.pixels.fill((red, green, blue), 100, 199)
+        self.fill_range(red, green, blue, 0, 199)
         self.pixels.show()
