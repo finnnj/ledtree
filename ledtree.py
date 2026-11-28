@@ -15,18 +15,19 @@ class LEDTree:
         self.pixels.show()
 
 
-    def clear(self, starting_index=0, ending_index=199):
+    def clear(self, starting_index:int=0, ending_index:int=199):
         """Turns off a range of pixels."""
-        self.pixels.fill(0, 0, 0, starting_index, ending_index)
+        self.pixels.fill(0, 0, 0, starting_index=starting_index, ending_index=ending_index)
 
 
     def calibrate(self):
         """Map individual pixels to their position on the tree."""
+        self.clear()
         for i in range(200):
-            self.clear()
             self.pixel(255, 0, 0, i)
             self.show()
-        self.clear()
+            self.clear()
+        self.show()
 
     
     def pixel(self, red:int, green:int, blue:int, index:int):
