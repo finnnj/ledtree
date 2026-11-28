@@ -11,8 +11,22 @@ class LEDTree:
 
 
     def show(self):
-        """Makes buffered LED updates visible on the tree."""
+        """Makes buffered pixel updates visible on the tree."""
         self.pixels.show()
+
+
+    def clear(self, starting_index=0, ending_index=199):
+        """Turns off a range of pixels."""
+        self.pixels.fill(0, 0, 0, starting_index, ending_index)
+
+
+    def calibrate(self):
+        """Map individual pixels to their position on the tree."""
+        for i in range(200):
+            self.clear()
+            self.pixel(255, 0, 0, i)
+            self.show()
+        self.clear()
 
     
     def pixel(self, red:int, green:int, blue:int, index:int):
