@@ -5,4 +5,10 @@ import ledtree as lt
 ledtree = lt.LEDTree()
 
 
-ledtree.fill(255, 0, 0)
+while True:
+    ledtree.fill(255, 0, 0)
+    time.sleep(1)
+    ledtree.fill(0, 255, 0)
+    time.sleep(1)
+    ledtree.fill(0, 0, 255)
+    time.sleep(1)
