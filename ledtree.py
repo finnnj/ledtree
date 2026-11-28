@@ -34,6 +34,13 @@ class LEDTree:
             self.clear()
         self.show()
 
+
+    def hsv_to_rgb(self, hue:int, saturation:int, value:int):
+        """Convert HSV color to RGB."""
+        red, green, blue = colorsys.hsv_to_rgb(hue, saturation, value)
+        red, green, blue = round(red * 255), round(green * 255), round(blue * 255)
+        return red, green, blue
+
     
     def pixel_index(self, red:int, green:int, blue:int, index:int):
         """Update the color of a single pixel."""
@@ -44,6 +51,7 @@ class LEDTree:
 
 
     def pixel_position(self, red:int, green:int, blue:int, x:float, y:float, z:float):
+        """Color a pixel based on its position on the tree."""
         pixel_distances = {}
         for pixel in self.coordinates:
             distance_from_target = math.sqrt(abs(pixel["x"] - x)**2 + abs(pixel["y"] - y)**2 + abs(pixel["z"] - z)**2)
@@ -53,6 +61,7 @@ class LEDTree:
 
 
     def ball(self, red:int, green:int, blue:int, x:float, y:float, z:float, r:float, fade:bool=False):
+        """Draw a ball with specific position and radius, with optional color fade based on distance from center."""
         for pixel in self.coordinates:
             distance_from_target = math.sqrt(abs(pixel["x"] - x)**2 + abs(pixel["y"] - y)**2 + abs(pixel["z"] - z)**2)
             if distance_from_target <= r:
