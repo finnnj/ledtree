@@ -57,7 +57,7 @@ class LEDTree:
             distance_from_target = math.sqrt(abs(pixel["x"] - x)**2 + abs(pixel["y"] - y)**2 + abs(pixel["z"] - z)**2)
             if distance_from_target <= r:
                 brightness_multiplier = (1.0 - abs(r - distance_from_target)) if fade else 1
-                self.pixel_index(red*brightness_multiplier, green*brightness_multiplier, blue*brightness_multiplier, pixel["index"])
+                self.pixel_index(round(red*brightness_multiplier), round(green*brightness_multiplier), round(blue*brightness_multiplier), pixel["index"])
 
 
     def fill_noise(self, red:int, green:int, blue:int, density:float=0.5, starting_index:int=0, ending_index:int=199):
