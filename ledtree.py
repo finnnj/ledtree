@@ -56,7 +56,7 @@ class LEDTree:
         for pixel in self.coordinates:
             distance_from_target = math.sqrt(abs(pixel["x"] - x)**2 + abs(pixel["y"] - y)**2 + abs(pixel["z"] - z)**2)
             if distance_from_target <= r:
-                brightness_multiplier = (1.0 - abs(r - distance_from_target)) if fade else 1
+                brightness_multiplier = abs(r - distance_from_target)/r if fade else 1
                 self.pixel_index(round(red*brightness_multiplier), round(green*brightness_multiplier), round(blue*brightness_multiplier), pixel["index"])
 
 
