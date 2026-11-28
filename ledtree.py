@@ -131,5 +131,4 @@ class LEDTree:
                 if pixel_colors:
                     color_sum = tuple(sum(x) for x in zip(*pixel_colors))
                     average_color = tuple(round(x/len(pixel_colors)) for x in color_sum)
-                    print(average_color)
                     self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
