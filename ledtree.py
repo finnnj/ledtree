@@ -114,7 +114,7 @@ class LEDTree:
             u_axis, v_axis = "x", "y"
             u_z_offset, v_z_offset = 0.5, 0.5
 
-        sampling_size = (round(width*sampling), round(height*sampling))
+        sampling_size = (max(1, round(width*sampling)), max(1, round(height*sampling)))
 
         for pixel in self.coordinates:
             distance_from_target = abs(pixel[axis] - position)
@@ -122,7 +122,7 @@ class LEDTree:
                 pixel_colors = []
                 for u_offset in range(round(-sampling_size[0]/2), round(sampling_size[0]/2)):
                     for v_offset in range(round(-sampling_size[1]/2), round(sampling_size[1]/2)):
-                        u_position = round((pixel[u_axis] + u_z_offset) * width + u_offset)
+                        u_position = round((1.0 - (pixel[u_axis] + u_z_offset)) * width + u_offset)
                         v_position = round((1.0 - (pixel[v_axis] + v_z_offset)) * height + v_offset)
                         if width > u_position >= 0 and height > v_position >= 0:
                             pixel_color = img.getpixel((u_position, v_position))
