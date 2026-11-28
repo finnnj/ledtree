@@ -5,6 +5,13 @@ import board
 import random
 import colorsys
 import neopixel
+from enum import StrEnum
+
+
+class Axis(StrEnum):
+    X = "x"
+    Y = "y"
+    Z = "z"
 
 
 class LEDTree:
@@ -60,13 +67,23 @@ class LEDTree:
         self.pixel_index(red, green, blue, closest_pixel)
 
 
-    def ball(self, red:int, green:int, blue:int, x:float, y:float, z:float, r:float, fade:bool=False):
+    def ball(self, red:int, green:int, blue:int, x:float, y:float, z:float, r:float, fade:bool=True):
         """Draw a ball with specific position and radius, with optional color fade based on distance from center."""
         for pixel in self.coordinates:
             distance_from_target = math.sqrt(abs(pixel["x"] - x)**2 + abs(pixel["y"] - y)**2 + abs(pixel["z"] - z)**2)
             if distance_from_target <= r:
                 brightness_multiplier = abs(r - distance_from_target)/r if fade else 1
                 self.pixel_index(round(red*brightness_multiplier), round(green*brightness_multiplier), round(blue*brightness_multiplier), pixel["index"])
+
+
+    def plane(self, red:int, green:int, blue:int, axis:Axis, position:float, thickness:float=0.2, fade:bool=True):
+        """Draw a plane on the tree on a set axis and position along the normal of the axis."""
+        for pixel in self.coordinates:
+            distance_from_target = pixel[axis] - position
+            if distance_from_target <= thickness:
+                brightness_multiplier = abs(thickness - distance_from_target)/thickness if fade else 1
+                self.pixel_index(round(red*brightness_multiplier), round(green*brightness_multiplier), round(blue*brightness_multiplier), pixel["index"])
+
 
 
     def fill_noise(self, red:int, green:int, blue:int, density:float=0.5, starting_index:int=0, ending_index:int=199):
