@@ -5,4 +5,4 @@ import ledtree as lt
 ledtree = lt.LEDTree()
 
 
-ledtree.calibrate()
+ledtree.pixel(255, 0, 0, 0)
