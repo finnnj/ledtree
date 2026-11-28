@@ -1,4 +1,5 @@
 import time
+import json
 import board
 import random
 import colorsys
@@ -8,6 +9,8 @@ import neopixel
 class LEDTree:
     def __init__(self, num_pixels=200):
         self.pixels = neopixel.NeoPixel(board.D18, num_pixels, brightness=0.6, auto_write=False, pixel_order=neopixel.GRB)
+        with open("led_coords.json", "r", encoding="utf-8") as file:
+            self.coordinates = json.load(file)
 
 
     def show(self):
@@ -31,12 +34,18 @@ class LEDTree:
         self.show()
 
     
-    def pixel(self, red:int, green:int, blue:int, index:int):
+    def pixel_index(self, red:int, green:int, blue:int, index:int):
         """Update the color of a single pixel."""
         if index > 99:
             self.pixels[index] = (red, green, blue)
         else:
             self.pixels[index] = (green, blue, red)
+
+
+    def pixel_position(self, red:int, green:int, blue:int, x:float, y:float, z:float):
+        for pixel in self.coordinates:
+            if abs(pixel["x"] - x) < 0.05 and abs(pixel["y"] - y) < 0.05 and abs(pixel["z"] - z) < 0.05:
+                self.pixel_index(red, green, blue, pixel["index"])
 
 
     def fill_noise(self, red:int, green:int, blue:int, density:float=0.5, starting_index:int=0, ending_index:int=199):

@@ -5,5 +5,5 @@ import ledtree as lt
 ledtree = lt.LEDTree()
 
 
-ledtree.pixel(255, 0, 0, 0)
+ledtree.pixel_index(255, 0, 0, 0.5, 0.5, 0.5)
 ledtree.show()
