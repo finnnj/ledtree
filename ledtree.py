@@ -101,7 +101,7 @@ class LEDTree:
 
 
     def image(self, image_path:str, sampling:float=0.01, axis:Axis="x", position:float=0.0, thickness:float=0.05):
-        img = Image.open(image_path)
+        img = Image.open(image_path).convert("RGB")
         img_size = img.size
 
         sampling_size = (round(img_size[0]*sampling), round(img_size[1]*sampling))
@@ -115,5 +115,5 @@ class LEDTree:
                         pixel_color = img.getpixel((round(pixel["x"]*img_size[0]+x_offset), round(pixel["y"]*img_size[1]+y_offset)))
                         pixel_colors.append(pixel_color)
                 color_sum = tuple(sum(x) for x in zip(*pixel_colors))
-                average_color = tuple(x/len(pixel_colors) for x in color_sum)
+                average_color = tuple(round(x/len(pixel_colors)) for x in color_sum)
                 self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
