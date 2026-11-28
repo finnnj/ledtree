@@ -8,8 +8,11 @@ ledtree = lt.LEDTree()
 
 
 while True:
-    ledtree.clear()
+    sin_norm = math.sin(time.time()) / 4 + 0.5
     sin = math.sin(time.time()) / 4# + 0.5
-    ledtree.plane((1 - sin), (1- sin), sin, "x", sin)
+
+    ledtree.image("crt.png")
+
+    ledtree.clear()
     ledtree.show()
     time.sleep(0.0042)

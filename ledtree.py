@@ -3,6 +3,7 @@ import json
 import math
 import board
 import random
+from PIL import Image
 import colorsys
 import neopixel
 from enum import StrEnum
@@ -97,4 +98,20 @@ class LEDTree:
         """Fill a range of pixels with one color."""
         for i in range(starting_index, ending_index+1):
             self.pixel_index(red, green, blue, i)
+
+
+    def image(self, image_path:str, sampling:int=10, axis:Axis="x", position:float=0.0, thickness:float=0.05):
+        img = Image.open(image_path)
+        img_size = img.size
+
+        for pixel in self.coordinates:
+            distance_from_target = abs(pixel[axis] - position)
+            if distance_from_target <= thickness:
+                pixel_colors = []
+                for x_offset in range(round(-sampling/2), round(sampling/2)):
+                    for y_offset in range(round(-sampling/2), round(sampling/2)):
+                        pixel_color = img.getpixel(round(pixel["x"]*img_size.x+x_offset)), round(pixel["y"]*img_size.y+y_offset)
+                        pixel_colors.append(pixel_color)
+                average_color = sum(pixel_colors) / len(pixel_colors)
+                self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
     
