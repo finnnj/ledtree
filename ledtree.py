@@ -26,6 +26,7 @@ class LEDTree:
         for i in range(200):
             self.pixel(255, 0, 0, i)
             self.show()
+            time.sleep(0.1)
             self.clear()
         self.show()
 
