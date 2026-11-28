@@ -17,7 +17,7 @@ class LEDTree:
 
     def clear(self, starting_index:int=0, ending_index:int=199):
         """Turns off a range of pixels."""
-        self.pixels.fill(0, 0, 0, starting_index=starting_index, ending_index=ending_index)
+        self.fill(0, 0, 0, starting_index=starting_index, ending_index=ending_index)
 
 
     def calibrate(self):
