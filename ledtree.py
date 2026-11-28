@@ -7,7 +7,7 @@ import neopixel
 
 class LEDTree:
     def __init__(self, num_pixels=200):
-        self.pixels = neopixel.NeoPixel(board.D18, num_pixels, brightness=0.6, auto_write=False, pixel_order=neopixel.GRBW)
+        self.pixels = neopixel.NeoPixel(board.D18, num_pixels, brightness=0.6, auto_write=False, pixel_order=neopixel.GRB)
 
 
     def fill(self, red, green, blue):
