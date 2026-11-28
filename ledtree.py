@@ -11,5 +11,6 @@ class LEDTree:
 
 
     def fill(self, red, green, blue):
-        self.pixels.fill((red, green, blue))
+        self.pixels.fill((green, red, blue), 0, 99)
+        self.pixels.fill((red, green, blue), 100, 199)
         self.pixels.show()
