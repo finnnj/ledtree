@@ -9,6 +9,6 @@ ledtree = lt.LEDTree()
 while True:
     ledtree.clear()
     y_position = math.sin(time.time())
-    ledtree.ball(0, 0, 127, 0.0, y_position, 0.5, 0.1)
+    ledtree.ball(0, 0, 127, 0.0, 0.0, y_position, 0.1)
     ledtree.show()
     time.sleep(0.05)
