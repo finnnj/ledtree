@@ -6,6 +6,6 @@ ledtree = lt.LEDTree()
 
 
 for i in range(200):
-    ledtree.pixel(255, 0, 0, i)
+    ledtree.fill_noise(255, 0, 0)
     ledtree.show()
     time.sleep(0.01)

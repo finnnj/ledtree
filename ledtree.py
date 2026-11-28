@@ -11,23 +11,27 @@ class LEDTree:
 
 
     def show(self):
+        """Makes buffered LED updates visible on the tree."""
         self.pixels.show()
 
     
-    def pixel(self, red, green, blue, index):
+    def pixel(self, red:int, green:int, blue:int, index:int):
+        """Update the color of a single pixel."""
         if index > 99:
             self.pixels[index] = (red, green, blue)
         else:
             self.pixels[index] = (green, blue, red)
 
 
-    def fill_noise(self, red, green, blue, density=0.5, starting_index=0, ending_index=199):
+    def fill_noise(self, red:int, green:int, blue:int, density:float=0.5, starting_index:int=0, ending_index:int=199):
+        """Fill a range of pixels at random with one color, with density specifying the frequency of recolored pixels from 0.0 to 1.0."""
         for i in range(starting_index, ending_index+1):
             if random.random() < density: 
                 self.pixel(red, green, blue, i)
 
     
-    def fill(self, red, green, blue, starting_index=0, ending_index=199):
+    def fill(self, red:int, green:int, blue:int, starting_index:int=0, ending_index:int=199):
+        """Fill a range of pixels with one color."""
         for i in range(starting_index, ending_index+1):
             self.pixel(red, green, blue, i)
     
