@@ -100,7 +100,7 @@ class LEDTree:
             self.pixel_index(red, green, blue, i)
 
 
-    def image(self, image_path:str, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=0.05):
+    def image(self, image_path:str, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=0.075):
         img = Image.open(image_path).convert("RGB")
         width, height = img.size
 
