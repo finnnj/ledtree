@@ -13,9 +13,9 @@ class LEDTree:
     def fill_range(self, red, green, blue, starting_index, ending_index):
         for i in range(starting_index, ending_index+1):
             if i > 99:
-                self.pixels[i] = (blue, green, red)
+                self.pixels[i] = (red, green, blue)
             else:
-                self.pixels[i] = (green, red, blue)
+                self.pixels[i] = (green, blue, red)
         self.pixels.show()
 
     
