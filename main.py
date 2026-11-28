@@ -5,5 +5,5 @@ import ledtree as lt
 ledtree = lt.LEDTree()
 
 
-ledtree.ball(0, 0, 127, 0.0, 0.0, 0.5, 0.25)
+ledtree.ball(0, 0, 127, 0.0, 0.0, 0.5, 0.1)
 ledtree.show()
