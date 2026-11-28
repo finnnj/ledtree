@@ -123,7 +123,7 @@ class LEDTree:
                 for u_offset in range(round(-sampling_size[0]/2), round(sampling_size[0]/2)):
                     for v_offset in range(round(-sampling_size[1]/2), round(sampling_size[1]/2)):
                         u_position, v_position = round((1.0 - (pixel[u_axis] + u_z_offset)) * width + u_offset), round((pixel[v_axis] + v_z_offset) * height + v_offset)
-                        if u_position >= 0 and v_position >= 0:
+                        if width > u_position >= 0 and height > v_position >= 0:
                             pixel_color = img.getpixel((u_position, v_position))
                             pixel_colors.append(pixel_color)
 
