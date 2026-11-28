@@ -48,8 +48,8 @@ class LEDTree:
         for pixel in self.coordinates:
             distance_from_target = math.sqrt(abs(pixel["x"] - x)**2 + abs(pixel["y"] - y)**2 + abs(pixel["z"] - z)**2)
             pixel_distances[distance_from_target] = pixel["index"]
-            closest_pixel = pixel_distances[min(pixel_distances)]
-            self.pixel_index(red, green, blue, closest_pixel)
+        closest_pixel = pixel_distances[min(pixel_distances)]
+        self.pixel_index(red, green, blue, closest_pixel)
 
 
     def fill_noise(self, red:int, green:int, blue:int, density:float=0.5, starting_index:int=0, ending_index:int=199):
