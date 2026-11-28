@@ -21,10 +21,13 @@ class LEDTree:
             self.pixels[index] = (green, blue, red)
 
 
-    def fill_range(self, red, green, blue, starting_index, ending_index):
+    def fill_noise(self, red, green, blue, density=0.5, starting_index=0, ending_index=199):
         for i in range(starting_index, ending_index+1):
-            self.pixel(red, green, blue, i)
+            if random.random() < density: 
+                self.pixel(red, green, blue, i)
 
     
-    def fill(self, red, green, blue):
-        self.fill_range(red, green, blue, 0, 199)
+    def fill(self, red, green, blue, starting_index=0, ending_index=199):
+        for i in range(starting_index, ending_index+1):
+            self.pixel(red, green, blue, i)
+    
