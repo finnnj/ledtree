@@ -1,5 +1,6 @@
 import time
 import json
+import math
 import board
 import random
 import colorsys
@@ -43,9 +44,12 @@ class LEDTree:
 
 
     def pixel_position(self, red:int, green:int, blue:int, x:float, y:float, z:float):
+        pixel_distances = {}
         for pixel in self.coordinates:
-            if abs(pixel["x"] - x) < 0.05 and abs(pixel["y"] - y) < 0.05 and abs(pixel["z"] - z) < 0.05:
-                self.pixel_index(red, green, blue, pixel["index"])
+            distance_from_target = math.sqrt(abs(pixel["x"] - x)**2 + abs(pixel["y"] - y)**2 + abs(pixel["z"] - z)**2)
+            pixel_distances[distance_from_target] = pixel["index"]
+            closest_pixel = pixel_distances[min(pixel_distances)]
+            self.pixel_index(red, green, blue, closest_pixel)
 
 
     def fill_noise(self, red:int, green:int, blue:int, density:float=0.5, starting_index:int=0, ending_index:int=199):
