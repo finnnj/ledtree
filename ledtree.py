@@ -139,7 +139,7 @@ class LEDTree:
         elif image_path:
             image = Image.open(image_path).convert("RGB")
         
-        rgb_image = image.convert("RGB").resize((max(round(image.size[0] * resize_scale), 1), max(round(image.size[1] * resize_scale)), 1))
+        rgb_image = image.convert("RGB").resize((max(round(image.size[0] * resize_scale), 1), max(round(image.size[1] * resize_scale), 1)))
 
         pixel_regions = self._compute_pixel_regions(rgb_image.size[0], rgb_image.size[1], sampling, axis, position, thickness)
         
@@ -163,7 +163,7 @@ class LEDTree:
             for frame in ImageSequence.Iterator(gif):
                 print(f"\r\033[KRendering GIF frame {rendering_index+1} of {frame_count}" + " "*10, end="", flush=True)
                 duration = frame.info.get("duration", 100) / 1000.0
-                rgb_frame = frame.convert("RGB").resize((max(round(frame.size[0] * resize_scale), 1), max(round(frame.size[1] * resize_scale)), 1))
+                rgb_frame = frame.convert("RGB").resize((max(round(frame.size[0] * resize_scale), 1), max(round(frame.size[1] * resize_scale), 1)))
 
                 frame_pixels = []
                 for index, region in pixel_regions:
