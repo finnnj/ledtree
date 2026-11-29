@@ -12,5 +12,5 @@ ledtree = lt.LEDTree()
 #    sin = math.sin(time.time()) / 4# + 0.5
 #    time.sleep(0.0042)
 
-ledtree.gif("earth.gif", 10, resize_scale=0.025)
+ledtree.gif("astley.gif", 10, resize_scale=0.001)
 ledtree.show()
