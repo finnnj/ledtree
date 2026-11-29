@@ -156,9 +156,12 @@ class LEDTree:
         """Play a GIF on the tree's pixels."""
         with Image.open(gif_path) as gif:
             pixel_regions = self._compute_pixel_regions(gif.width, gif.height, sampling, axis, position, thickness)
+            frame_count = gif.n_frames
             rendered_frames = []
 
+            rendering_index = 0
             for frame in ImageSequence.Iterator(gif):
+                print(f"Rendering GIF frame {rendering_index+1} of {frame_count}..." + " "*10, end="\r")
                 duration = frame.info.get("duration", 100) / 1000.0
                 rgb_frame = frame.convert("RGB")
 
