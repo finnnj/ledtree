@@ -100,56 +100,76 @@ class LEDTree:
             self.pixel_index(red, green, blue, i)
 
 
+    def _compute_pixel_regions(self, width:int, height:int, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
+        if axis == Axis.X:
+            u_axis, v_axis = "y", "z"
+            u_z_offset, v_z_offset = 0.5, 0.0
+        elif axis == Axis.Y:
+            u_axis, v_axis = "x", "z"
+            u_z_offset, v_z_offset = 0.5, 0.0
+        elif axis == Axis.Z:
+            u_axis, v_axis = "x", "y"
+            u_z_offset, v_z_offset = 0.5, 0.5
+
+        half_width = max(1, round(width * sampling)) // 2
+        half_height = max(1, round(height * sampling)) // 2
+
+        pixel_regions = []
+        for pixel in self.coordinates:
+            distance_from_target = abs(pixel[axis] - position)
+            if distance_from_target <= thickness:
+                u_center = round((1.0 - (pixel[u_axis] + u_z_offset)) * width)
+                v_center = round((1.0 - (pixel[v_axis] + v_z_offset)) * height)
+
+                left = max(0, u_center - half_width)
+                top = max(0, v_center - half_height)
+                right = max(width, u_center + half_width + 1)
+                bottom = max(height, v_center + half_height + 1)
+
+                if right > left and bottom > top:
+                    pixel_regions.append((pixel["index"], (left, top, right, bottom)))
+
+
     def image(self, image_path:str, image_data:Image=None, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
         """Display an image on the tree's pixels."""
         if image_data:
-            img = image_data
+            image = image_data
         elif image_path:
-            with Image.open(image_path).convert("RGB") as img:
-                width, height = img.size
-                
-                if axis == Axis.X:
-                    u_axis, v_axis = "y", "z"
-                    u_z_offset, v_z_offset = 0.5, 0.0
-                elif axis == Axis.Y:
-                    u_axis, v_axis = "x", "z"
-                    u_z_offset, v_z_offset = 0.5, 0.0
-                elif axis == Axis.Z:
-                    u_axis, v_axis = "x", "y"
-                    u_z_offset, v_z_offset = 0.5, 0.5
+            image = Image.open(image_path).convert("RGB")
         
-                sampling_size = (max(1, round(width*sampling)), max(1, round(height*sampling)))
+        pixel_regions = self._compute_pixel_regions(img.size[0], img.size[1], sampling, axis, position, thickness)
         
-                for pixel in self.coordinates:
-                    distance_from_target = abs(pixel[axis] - position)
-                    if distance_from_target <= thickness:
-                        pixel_colors = []
-                        for u_offset in range(round(-sampling_size[0]/2), round(sampling_size[0]/2)):
-                            for v_offset in range(round(-sampling_size[1]/2), round(sampling_size[1]/2)):
-                                u_position = round((1.0 - (pixel[u_axis] + u_z_offset)) * width + u_offset)
-                                v_position = round((1.0 - (pixel[v_axis] + v_z_offset)) * height + v_offset)
-                                if width > u_position >= 0 and height > v_position >= 0:
-                                    pixel_color = img.getpixel((u_position, v_position))
-                                    pixel_colors.append(pixel_color)
-                    
-                    if pixel_colors:
-                        color_sum = tuple(sum(x) for x in zip(*pixel_colors))
-                        average_color = tuple(round(x/len(pixel_colors)) for x in color_sum)
-                        self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
+        rgb_image = image.convert("RGB")
+        
+        image_pixels = []
+        for index, region in pixel_regions:
+            average_color = rgb_image.crop(region).resize((1,1), Image.Resampling.BILINEAR).getpixel((0,0))
+            image_pixels.append((index, average_color[0], average_color[1], average_color[2]))
+
+        for index, r, g, b in image_pixels:
+            self.pixel_index(r, g, b, index)
 
 
     def gif(self, gif_path:str, loops:int, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
         """Play a GIF on the tree's pixels."""
         with Image.open(gif_path) as gif:
-            frames = []
+            pixel_regions = self._compute_pixel_regions(gif.width, gif.height, sampling, axis, position, thickness)
+            rendered_frames = []
+
             for frame in ImageSequence.Iterator(gif):
                 duration = frame.info.get("duration", 100) / 1000.0
-                frames.append((frame.copy().convert("RGB"), duration))
+                rgb_frame = frame.convert("RGB")
+
+                frame_pixels = []
+                for index, region in pixel_regions:
+                    average_color = rgb_frame.crop(region).resize((1,1), Image.Resampling.BILINEAR).getpixel((0,0))
+                    frame_pixels.append((index, average_color[0], average_color[1], average_color[2]))
+
+                rendered_frames.append((frame_pixels, duration))
 
         for loop in range(loops):
-            for frame, duration in frames:
+            for frame_pixels, duration in rendered_frames:
                 start_time = time.monotonic()
-                self.image(None, frame, sampling, axis, position, thickness)
+                for index, r, g, b in frame_pixels:
+                    self.pixel_index(r, g, b, index)
                 self.show()
-                elapsed = time.monotonic() - start_time
-                time.sleep(max(0.0, duration - elapsed))
