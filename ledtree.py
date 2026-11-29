@@ -161,7 +161,7 @@ class LEDTree:
 
             rendering_index = 0
             for frame in ImageSequence.Iterator(gif):
-                print(f"\r\033[KRendering GIF frame {rendering_index+1} of {frame_count}..." + " "*10, end="", flush=True)
+                print(f"\r\033[KRendering GIF frame {rendering_index+1} of {frame_count}" + " "*10, end="", flush=True)
                 duration = frame.info.get("duration", 100) / 1000.0
                 rgb_frame = frame.convert("RGB").resize((round(frame.size[0] * resize_scale), round(frame.size[1] * resize_scale)))
 
@@ -174,7 +174,7 @@ class LEDTree:
                 rendering_index += 1
 
         for loop in range(loops):
-            print(f"\r\033[KDisplaying GIF loop {loop+1} of {loops}...", end="", flush=True)
+            print(f"\r\033[KDisplaying GIF loop {loop+1} of {loops}", end="", flush=True)
             for frame_pixels, duration in rendered_frames:
                 start_time = time.monotonic()
                 for index, r, g, b in frame_pixels:
@@ -185,4 +185,4 @@ class LEDTree:
                 if remaining_time > 0:
                     time.sleep(remaining_time)
         
-        print("\r\033[KGIF display complete...", end="", flush=True)
+        print("\r\033[KGIF display complete", end="", flush=True)
