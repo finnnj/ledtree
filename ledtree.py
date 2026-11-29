@@ -144,14 +144,16 @@ class LEDTree:
 
     def gif(self, gif_path:str, loops:int, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
         """Play a GIF on the tree's pixels."""
-        gif = Image.open(gif_path)
-        frames = []
-        for index, frame in enumerate(ImageSequence.Iterator(gif)):
-            duration = frame.info.get("duration", 100) or 100
-            frames.append((frame.convert("RGB"), duration))
+        with Image.open(gif_path) as gif:
+            frames = []
+            for frame in ImageSequence.Iterator(gif):
+                duration = frame.info.get("duration", 100) / 1000.0
+                frames.append((frame.copy().convert("RGB"), duration))
 
         for loop in range(loops):
             for frame, duration in frames:
-                self.image(self, None, image_data=frame)
+                start_time = time.monotonic()
+                self.image(None, frame, sampling, axis, position, thickness)
                 self.show()
-                time.sleep(duration)
+                elapsed = time.monotonic() - start_time
+                time.sleep(max(0.0, duration - elapsed))
