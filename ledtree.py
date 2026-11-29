@@ -180,4 +180,9 @@ class LEDTree:
                 for index, r, g, b in frame_pixels:
                     self.pixel_index(r, g, b, index)
                 self.show()
+
+                remaining_time = duration - (time.monotonic() - start_time)
+                if remaining_time > 0:
+                    time.sleep(remaining_time)
+        
         print("GIF display complete...", end="\r", flush=True)
