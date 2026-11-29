@@ -104,8 +104,12 @@ class LEDTree:
         """Display an image on the tree's pixels."""
         if image_data:
             img = image_data
-        else:
-            img = Image.open(image_path).convert("RGB")
+        elif image_path:
+            try:
+                img = Image.open(image_path).convert("RGB")
+            except:
+                pass
+        
         width, height = img.size
 
         if axis == Axis.X:
@@ -148,6 +152,6 @@ class LEDTree:
 
         for loop in range(loops):
             for frame, duration in frames:
-                self.image(self, None, frame)
+                self.image(self, None, image_data=frame)
                 self.show()
                 time.sleep(duration)
