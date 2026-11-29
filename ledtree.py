@@ -139,7 +139,7 @@ class LEDTree:
         elif image_path:
             image = Image.open(image_path).convert("RGB")
         
-        rgb_image = image.convert("RGB").resize((round(image.size[0] * resize_scale), round(image.size[1] * resize_scale)))
+        rgb_image = image.convert("RGB").resize((max(round(image.size[0] * resize_scale), 1), max(round(image.size[1] * resize_scale)), 1))
 
         pixel_regions = self._compute_pixel_regions(rgb_image.size[0], rgb_image.size[1], sampling, axis, position, thickness)
         
@@ -155,7 +155,7 @@ class LEDTree:
     def gif(self, gif_path:str, loops:int, sampling:float=0.05, resize_scale:float=0.1, axis:Axis="x", position:float=0.0, thickness:float=1.0):
         """Play a GIF on the tree's pixels."""
         with Image.open(gif_path) as gif:
-            pixel_regions = self._compute_pixel_regions(round(gif.width * resize_scale), round(gif.height * resize_scale), sampling, axis, position, thickness)
+            pixel_regions = self._compute_pixel_regions(max(round(gif.width * resize_scale), 1), max(round(gif.height * resize_scale), 1), sampling, axis, position, thickness)
             frame_count = gif.n_frames
             rendered_frames = []
 
@@ -163,7 +163,7 @@ class LEDTree:
             for frame in ImageSequence.Iterator(gif):
                 print(f"\r\033[KRendering GIF frame {rendering_index+1} of {frame_count}" + " "*10, end="", flush=True)
                 duration = frame.info.get("duration", 100) / 1000.0
-                rgb_frame = frame.convert("RGB").resize((round(frame.size[0] * resize_scale), round(frame.size[1] * resize_scale)))
+                rgb_frame = frame.convert("RGB").resize((max(round(frame.size[0] * resize_scale), 1), max(round(frame.size[1] * resize_scale)), 1))
 
                 frame_pixels = []
                 for index, region in pixel_regions:
