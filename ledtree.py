@@ -173,11 +173,11 @@ class LEDTree:
                 rendered_frames.append((frame_pixels, duration))
                 rendering_index += 1
 
-        print("Displaying GIF...", end="\r", flush=True)
         for loop in range(loops):
+            print(f"Displaying GIF loop {loop+1} of {loops}...", end="\r", flush=True)
             for frame_pixels, duration in rendered_frames:
                 start_time = time.monotonic()
                 for index, r, g, b in frame_pixels:
                     self.pixel_index(r, g, b, index)
                 self.show()
-        print("GIF complete...", end="\r", flush=True)
+        print("GIF display complete...", end="\r", flush=True)
