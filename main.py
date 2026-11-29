@@ -43,3 +43,6 @@ for i in range(8):
     tree.show()
     time.sleep(0.001)
     tree.clear()
+
+tree.image("rybg.png", sampling=1.0)
+tree.show()
