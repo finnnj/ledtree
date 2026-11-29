@@ -161,7 +161,7 @@ class LEDTree:
 
             rendering_index = 0
             for frame in ImageSequence.Iterator(gif):
-                print(f"Rendering GIF frame {rendering_index+1} of {frame_count}..." + " "*10, end="\r")
+                print(f"Rendering GIF frame {rendering_index+1} of {frame_count}..." + " "*10, end="", flush=True)
                 duration = frame.info.get("duration", 100) / 1000.0
                 rgb_frame = frame.convert("RGB").resize((64,64))
 
