@@ -132,7 +132,7 @@ class LEDTree:
         return pixel_regions
 
 
-    def image(self, image_path:str, image_data:Image=None, sampling:float=0.05, resize_scale:float=0.1, axis:Axis="x", position:float=0.0, thickness:float=1.0):
+    def image(self, image_path:str, image_data:Image=None, sampling:float=0.05, resize_scale:float=1.0, axis:Axis="x", position:float=0.0, thickness:float=1.0):
         """Display an image on the tree's pixels."""
         if image_data:
             image = image_data
@@ -152,7 +152,7 @@ class LEDTree:
             self.pixel_index(r, g, b, index)
 
 
-    def gif(self, gif_path:str, loops:int, sampling:float=0.05, resize_scale:float=0.1, axis:Axis="x", position:float=0.0, thickness:float=1.0):
+    def gif(self, gif_path:str, loops:int, sampling:float=0.05, resize_scale:float=1.0, axis:Axis="x", position:float=0.0, thickness:float=1.0):
         """Play a GIF on the tree's pixels."""
         with Image.open(gif_path) as gif:
             pixel_regions = self._compute_pixel_regions(max(round(gif.width * resize_scale), 1), max(round(gif.height * resize_scale), 1), sampling, axis, position, thickness)
