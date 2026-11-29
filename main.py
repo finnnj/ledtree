@@ -4,13 +4,42 @@ import colorsys
 import ledtree as lt
 
 
-ledtree = lt.LEDTree()
+tree = lt.LEDTree()
 
 
-#while True:
-#    sin_norm = math.sin(time.time()) / 4 + 0.5
-#    sin = math.sin(time.time()) / 4# + 0.5
-#    time.sleep(0.0042)
+for i in range(1024):
+    sin = math.sin(i) / 2 + 0.5
+    tree.ball(0, 128, 128, 0, 0, sin, 0.25)
+    tree.clear()
+    tree.show()
+    time.sleep(0.001)
 
-ledtree.image("rybg.png", resize_scale=0.6)
-ledtree.show()
+for i in range(1024):
+    sin = math.sin(i) / 2
+    tree.plane(128, 128, 0, "y", sin)
+    tree.clear()
+    tree.show()
+    time.sleep(0.001)
+
+for i in range(1024):
+    sin = math.sin(i) / 2
+    tree.plane(128, 128, 0, "x", sin)
+    tree.clear()
+    tree.show()
+    time.sleep(0.001)
+
+for i in range(1024):
+    sin = math.sin(i) / 2 + 0.5
+    tree.plane(128, 128, 0, "z", sin)
+    tree.clear()
+    tree.show()
+    time.sleep(0.001)
+
+for i in range(1024):
+    sin = math.sin(i) / 4
+    tree.ball(0, 128, 128, sin, 0, 0, 0.25)
+    tree.clear()
+    tree.show()
+    time.sleep(0.001)
+
+tree.clear()
