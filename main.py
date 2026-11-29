@@ -59,3 +59,4 @@ time.sleep(4)
 tree.gif("banana.gif", 20, resize_scale=0.25)
 
 tree.clear()
+tree.show()
