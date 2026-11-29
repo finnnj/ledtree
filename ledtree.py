@@ -123,8 +123,8 @@ class LEDTree:
 
                 left = max(0, u_center - half_width)
                 top = max(0, v_center - half_height)
-                right = max(width, u_center + half_width + 1)
-                bottom = max(height, v_center + half_height + 1)
+                right = min(width, u_center + half_width + 1)
+                bottom = min(height, v_center + half_height + 1)
 
                 if right > left and bottom > top:
                     pixel_regions.append((pixel["index"], (left, top, right, bottom)))
@@ -132,16 +132,16 @@ class LEDTree:
         return pixel_regions
 
 
-    def image(self, image_path:str, image_data:Image=None, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
+    def image(self, image_path:str, image_data:Image=None, sampling:float=0.05, resize_scale:float=0.1, axis:Axis="x", position:float=0.0, thickness:float=1.0):
         """Display an image on the tree's pixels."""
         if image_data:
             image = image_data
         elif image_path:
             image = Image.open(image_path).convert("RGB")
         
-        pixel_regions = self._compute_pixel_regions(image.size[0], image.size[1], sampling, axis, position, thickness)
-        
-        rgb_image = image.convert("RGB").resize((64,64))
+        rgb_image = image.convert("RGB").resize((round(image.size[0] * resize_scale), round(image.size[1] * resize_scale)))
+
+        pixel_regions = self._compute_pixel_regions(rgb_image.size[0], rgb_image.size[1], sampling, axis, position, thickness)
         
         image_pixels = []
         for index, region in pixel_regions:
@@ -152,10 +152,10 @@ class LEDTree:
             self.pixel_index(r, g, b, index)
 
 
-    def gif(self, gif_path:str, loops:int, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
+    def gif(self, gif_path:str, loops:int, sampling:float=0.05, resize_scale:float=0.1, axis:Axis="x", position:float=0.0, thickness:float=1.0):
         """Play a GIF on the tree's pixels."""
         with Image.open(gif_path) as gif:
-            pixel_regions = self._compute_pixel_regions(gif.width, gif.height, sampling, axis, position, thickness)
+            pixel_regions = self._compute_pixel_regions(round(gif.width * resize_scale), round(gif.height * resize_scale), sampling, axis, position, thickness)
             frame_count = gif.n_frames
             rendered_frames = []
 
@@ -163,7 +163,7 @@ class LEDTree:
             for frame in ImageSequence.Iterator(gif):
                 print(f"Rendering GIF frame {rendering_index+1} of {frame_count}..." + " "*10, end="\r", flush=True)
                 duration = frame.info.get("duration", 100) / 1000.0
-                rgb_frame = frame.convert("RGB").resize((64,64))
+                rgb_frame = frame.convert("RGB").resize((round(frame.size[0] * resize_scale), round(frame.size[1] * resize_scale)))
 
                 frame_pixels = []
                 for index, region in pixel_regions:
@@ -171,10 +171,13 @@ class LEDTree:
                     frame_pixels.append((index, average_color[0], average_color[1], average_color[2]))
 
                 rendered_frames.append((frame_pixels, duration))
+                rendering_index += 1
 
+        print("Displaying GIF...", end="\r", flush=True)
         for loop in range(loops):
             for frame_pixels, duration in rendered_frames:
                 start_time = time.monotonic()
                 for index, r, g, b in frame_pixels:
                     self.pixel_index(r, g, b, index)
                 self.show()
+        print("GIF complete...", end="\r", flush=True)
