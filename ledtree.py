@@ -3,7 +3,7 @@ import json
 import math
 import board
 import random
-from PIL import Image
+from PIL import Image, ImageSequence
 import colorsys
 import neopixel
 from enum import StrEnum
@@ -100,8 +100,12 @@ class LEDTree:
             self.pixel_index(red, green, blue, i)
 
 
-    def image(self, image_path:str, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
-        img = Image.open(image_path).convert("RGB")
+    def image(self, image_path:str, image_data:Image=None, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
+        """Display an image on the tree's pixels."""
+        if image_data:
+            img = image_data
+        else:
+            img = Image.open(image_path).convert("RGB")
         width, height = img.size
 
         if axis == Axis.X:
@@ -132,3 +136,18 @@ class LEDTree:
                     color_sum = tuple(sum(x) for x in zip(*pixel_colors))
                     average_color = tuple(round(x/len(pixel_colors)) for x in color_sum)
                     self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
+
+
+    def gif(self, gif_path:str, loops:int, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
+        """Play a GIF on the tree's pixels."""
+        gif = Image.open(gif_path)
+        frames = []
+        for index, frame in enumerate(ImageSequence.Iterator(gif)):
+            duration = frame.info.get("duration", 100) or 100
+            frames.append((frame.convert("RGB"), duration))
+
+        for loop in range(loops):
+            for frame, duration in frames:
+                self.image(self, None, frame)
+                self.show()
+                time.sleep(duration)
