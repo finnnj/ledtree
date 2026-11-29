@@ -46,3 +46,16 @@ for i in range(200):
 
 tree.image("rybg.png")
 tree.show()
+time.sleep(4)
+
+tree.image("rybg.png", axis="y")
+tree.show()
+time.sleep(4)
+
+tree.image("rybg.png", axis="z")
+tree.show()
+time.sleep(4)
+
+tree.gif("banana.gif", 20, resize_scale=0.25)
+
+tree.clear()
