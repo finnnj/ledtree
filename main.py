@@ -12,5 +12,5 @@ ledtree = lt.LEDTree()
 #    sin = math.sin(time.time()) / 4# + 0.5
 #    time.sleep(0.0042)
 
-ledtree.image("rybg.png", resize_scale=0.1)
+ledtree.image("rybg.png", resize_scale=0.6)
 ledtree.show()
