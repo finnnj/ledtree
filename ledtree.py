@@ -129,6 +129,8 @@ class LEDTree:
                 if right > left and bottom > top:
                     pixel_regions.append((pixel["index"], (left, top, right, bottom)))
 
+        return pixel_regions
+
 
     def image(self, image_path:str, image_data:Image=None, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
         """Display an image on the tree's pixels."""
