@@ -105,41 +105,37 @@ class LEDTree:
         if image_data:
             img = image_data
         elif image_path:
-            try:
-                img = Image.open(image_path).convert("RGB")
-            except:
-                pass
+            with Image.open(image_path).convert("RGB") as img:
+                width, height = img.size
+                
+                if axis == Axis.X:
+                    u_axis, v_axis = "y", "z"
+                    u_z_offset, v_z_offset = 0.5, 0.0
+                elif axis == Axis.Y:
+                    u_axis, v_axis = "x", "z"
+                    u_z_offset, v_z_offset = 0.5, 0.0
+                elif axis == Axis.Z:
+                    u_axis, v_axis = "x", "y"
+                    u_z_offset, v_z_offset = 0.5, 0.5
         
-        width, height = img.size
-
-        if axis == Axis.X:
-            u_axis, v_axis = "y", "z"
-            u_z_offset, v_z_offset = 0.5, 0.0
-        elif axis == Axis.Y:
-            u_axis, v_axis = "x", "z"
-            u_z_offset, v_z_offset = 0.5, 0.0
-        elif axis == Axis.Z:
-            u_axis, v_axis = "x", "y"
-            u_z_offset, v_z_offset = 0.5, 0.5
-
-        sampling_size = (max(1, round(width*sampling)), max(1, round(height*sampling)))
-
-        for pixel in self.coordinates:
-            distance_from_target = abs(pixel[axis] - position)
-            if distance_from_target <= thickness:
-                pixel_colors = []
-                for u_offset in range(round(-sampling_size[0]/2), round(sampling_size[0]/2)):
-                    for v_offset in range(round(-sampling_size[1]/2), round(sampling_size[1]/2)):
-                        u_position = round((1.0 - (pixel[u_axis] + u_z_offset)) * width + u_offset)
-                        v_position = round((1.0 - (pixel[v_axis] + v_z_offset)) * height + v_offset)
-                        if width > u_position >= 0 and height > v_position >= 0:
-                            pixel_color = img.getpixel((u_position, v_position))
-                            pixel_colors.append(pixel_color)
-
-                if pixel_colors:
-                    color_sum = tuple(sum(x) for x in zip(*pixel_colors))
-                    average_color = tuple(round(x/len(pixel_colors)) for x in color_sum)
-                    self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
+                sampling_size = (max(1, round(width*sampling)), max(1, round(height*sampling)))
+        
+                for pixel in self.coordinates:
+                    distance_from_target = abs(pixel[axis] - position)
+                    if distance_from_target <= thickness:
+                        pixel_colors = []
+                        for u_offset in range(round(-sampling_size[0]/2), round(sampling_size[0]/2)):
+                            for v_offset in range(round(-sampling_size[1]/2), round(sampling_size[1]/2)):
+                                u_position = round((1.0 - (pixel[u_axis] + u_z_offset)) * width + u_offset)
+                                v_position = round((1.0 - (pixel[v_axis] + v_z_offset)) * height + v_offset)
+                                if width > u_position >= 0 and height > v_position >= 0:
+                                    pixel_color = img.getpixel((u_position, v_position))
+                                    pixel_colors.append(pixel_color)
+                    
+                    if pixel_colors:
+                        color_sum = tuple(sum(x) for x in zip(*pixel_colors))
+                        average_color = tuple(round(x/len(pixel_colors)) for x in color_sum)
+                        self.pixel_index(average_color[0], average_color[1], average_color[2], pixel["index"])
 
 
     def gif(self, gif_path:str, loops:int, sampling:float=0.05, axis:Axis="x", position:float=0.0, thickness:float=1.0):
