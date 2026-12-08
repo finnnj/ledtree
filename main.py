@@ -18,9 +18,10 @@ tree = lt.LEDTree()
 while True:
     data, addr = sock.recvfrom(1024)
     command = data.decode("utf_8").split("|")
+    print(command)
 
     if command[0] == "f":
-        tree.fill(command[1], command[2], command[3])
+        tree.fill(int(command[1]), int(command[2]), int(command[3]))
         tree.show()
 
 
