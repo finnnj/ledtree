@@ -20,6 +20,7 @@ while True:
     string_command = data.decode("utf_8")
     command = string_command.split("|")
     print(f"-> {string_command}")
+    sock.sendto(b"ack", addr)
 
     if command[0] == "f":
         tree.fill(int(command[1]), int(command[2]), int(command[3]))
