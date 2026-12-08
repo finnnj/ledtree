@@ -55,7 +55,7 @@ class LEDTree:
         if index > 99:
             self.pixels[index] = (red, green, blue)
         else:
-            self.pixels[index] = (green-24, blue, red-24)
+            self.pixels[index] = (max(0, green-24), blue, max(0, red-24))
 
 
     def pixel_position(self, red:int, green:int, blue:int, x:float, y:float, z:float):
