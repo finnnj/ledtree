@@ -53,7 +53,7 @@ class LEDTree:
     def pixel_index(self, red:int, green:int, blue:int, index:int):
         """Update the color of a single pixel."""
         if index > 99:
-            self.pixels[index] = (red, green, max(0, blue-32))
+            self.pixels[index] = (red, green, blue)
         else:
             self.pixels[index] = (green, blue, green)
 
