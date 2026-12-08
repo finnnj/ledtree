@@ -21,6 +21,7 @@ while True:
 
     if command[0] == "f":
         tree.fill(command[1], command[2], command[3])
+        tree.show()
 
 
 
