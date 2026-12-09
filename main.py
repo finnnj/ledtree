@@ -22,10 +22,18 @@ while True:
     print(f"-> {string_command}")
     sock.sendto(b"ack", addr)
 
-    if command[0] == "f":
+    if command[0] == "f": # fill
         tree.fill(int(command[1]), int(command[2]), int(command[3]))
         tree.show()
-
+    elif command[0] == "p": # pixel
+        tree.pixel_position(int(command[1]), int(command[2]), int(command[3]), float(command[4]), float(command[5]), float(command[6]))
+        tree.show()
+    elif command[0] == "c": # clear
+        tree.clear()
+        tree.show()
+    elif command[0] == "s": # sphere
+        tree.ball(int(command[1]), int(command[2]), int(command[3]), float(command[4]), float(command[5]), float(command[6]), float(command[7]), float(command[8]))
+        tree.show()
 
 
 def demo():
